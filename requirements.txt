@@ -1,0 +1,5 @@
+# Framework de orquestación de agentes
+crewai>=0.28.0
+
+# Integración de LangChain para modelos locales vía Ollama
+langchain-ollama>=0.1.0
