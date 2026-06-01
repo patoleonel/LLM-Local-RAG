@@ -1,14 +1,13 @@
 import os
 
-# 1. Parche de infraestructura para Git Bash (Lo que arreglamos recién)
+# 1. Parche de infraestructura para Git Bash
 if "SSL_CERT_FILE" in os.environ:
     del os.environ["SSL_CERT_FILE"]
 
-# Importamos LLM directamente desde crewai
 from crewai import Agent, Task, Crew, Process, LLM
 
 # 2. Conexión al motor local usando el wrapper NATIVO de CrewAI
-# Le agregamos "ollama/" adelante del nombre para que sepa qué protocolo usar
+# Le agregamos "ollama/" adelante del nombre 
 llm_local = LLM(
     model="ollama/qwen2.5:7b",
     base_url="http://localhost:11434",
